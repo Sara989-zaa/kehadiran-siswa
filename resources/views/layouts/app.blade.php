@@ -78,11 +78,16 @@
         }
         .sidebar .menu:active { transform: scale(.98); }
 
-        /* Bagian bawah: akun dan logout */
+        /* ===== Bagian bawah: akun dan logout berdampingan ===== */
         .sidebar-bawah {
+            display: flex; align-items: center; gap: 6px;
             padding: 10px 8px 0; margin-top: 8px;
             border-top: 1px solid rgba(255,255,255,.18);
         }
+        .sidebar-bawah .menu { margin-bottom: 0; }
+        .sidebar-bawah .menu-akun { flex: 1; min-width: 0; padding: 8px 10px; }
+        .sidebar-bawah form { margin: 0; flex-shrink: 0; }
+
         .avatar {
             position: relative; width: 40px; height: 40px; flex-shrink: 0;
             border-radius: 50%; overflow: hidden; background: #14b8a6; color: #fff;
@@ -93,14 +98,17 @@
         .akun-info { line-height: 1.2; min-width: 0; overflow: hidden; }
         .akun-info strong {
             display: block; font-size: .85rem;
-            overflow: hidden; text-overflow: ellipsis;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .akun-info small { font-size: .7rem; opacity: .75; text-transform: capitalize; }
 
+        /* Tombol logout berbentuk ikon */
         .sidebar .menu-keluar {
-            background: none; border: 0; width: 100%; text-align: left; font-family: inherit;
+            background: none; border: 0; padding: 0;
+            width: 44px; height: 44px; justify-content: center;
+            font-family: inherit; cursor: pointer;
         }
-        .sidebar .menu-keluar:hover { background: rgba(220,38,38,.5); }
+        .sidebar .menu-keluar:hover { background: rgba(220,38,38,.55); }
 
         /* ================= KONTEN ================= */
         .main { min-height: 100vh; transition: margin-left .3s ease; }
@@ -155,6 +163,10 @@
                 font-size: 0; height: 1px; padding: 0; opacity: 1;
                 background: rgba(255,255,255,.2); margin: 14px 12px;
             }
+
+            /* Mode ikon: akun dan logout tersusun ke bawah agar muat */
+            html.sidebar-tutup .sidebar-bawah { flex-direction: column; }
+            html.sidebar-tutup .sidebar-bawah .menu-akun { flex: 0 0 auto; width: 100%; padding: 8px 0; }
         }
 
         /* ===== HP / TABLET: sidebar menggeser masuk ===== */
@@ -217,10 +229,10 @@
     </nav>
 
     @auth
-    <!-- Akun dan logout -->
+    <!-- Akun (kiri) dan logout (kanan) -->
     <div class="sidebar-bawah">
         <a href="{{ route('profil.edit') }}"
-           class="menu {{ request()->is('profil*') ? 'active' : '' }}" title="Profil saya">
+           class="menu menu-akun {{ request()->is('profil*') ? 'active' : '' }}" title="Profil saya">
             <span class="avatar">
                 {{ strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
                 @if (Auth::user()->foto)
@@ -236,8 +248,8 @@
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="menu menu-keluar" title="Logout">
-                <i class="bi bi-box-arrow-right"></i><span class="teks">Logout</span>
+            <button type="submit" class="menu menu-keluar" title="Logout" aria-label="Logout">
+                <i class="bi bi-box-arrow-right"></i>
             </button>
         </form>
     </div>
